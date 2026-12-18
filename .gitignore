@@ -20,3 +20,19 @@ krydo-*firebase-adminsdk*.json
 # Internal / working-doc only, never ship to GitHub
 ROADMAP.md
 papers/
+
+# Personal documents and presentations at the repo root
+/*.pdf
+/*.pptx
+
+# report/ holds private pitch decks and briefings; only reproducibility material is public
+report/*
+!report/sus/
+!report/zenodo/
+!report/REPRODUCIBILITY.md
+!report/CUTOVER-MEASURED.md
+!report/SUS-protocol.md
+
+# Circom compiler binary and generated setup artefacts (rebuilt by script/bench-groth16.ts)
+baselines/bin/
+baselines/build/
