@@ -1,0 +1,15 @@
+{
+  "n": 30,
+  "localEncryptedRoundtripMs": {
+    "mean": 0.26,
+    "p50": 0.11,
+    "p95": 0.32
+  },
+  "publicGatewayFetchMs": {
+    "mean": 32.41,
+    "p50": 14.43,
+    "p95": 17.48
+  },
+  "publicGatewaySuccessRate": 0,
+  "note": "Local = AES-GCM stand-in; public gateway = availability/latency of ipfs.io (not a Krydo pin)."
+}
