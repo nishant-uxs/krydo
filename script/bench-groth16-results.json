@@ -1,0 +1,18 @@
+{
+  "n": 10,
+  "warmup": 2,
+  "circuit": "age_gte.circom",
+  "curve": "bn128",
+  "proveMs": {
+    "mean": 40.08,
+    "p50": 39.42,
+    "p95": 42.87
+  },
+  "verifyMs": {
+    "mean": 8.32,
+    "p50": 8.22,
+    "p95": 9.45
+  },
+  "proofJsonBytes": 724,
+  "note": "Trusted setup (powersOfTau 12 + zkey contribute) run locally for measurement only."
+}
