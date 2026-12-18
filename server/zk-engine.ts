@@ -349,16 +349,10 @@ export function verifyZkProof(
       .filter(Boolean)
       .join("|");
     const context = contextFromAux ?? contextRebuilt;
-    if (contextFromAux && contextFromAux !== contextRebuilt && publicInputs.credentialId) {
-      // Prefer explicit aux.context (prover transcript) but reject when the
-      // public audience/nonce do not match what was proven.
-      if (
-        (publicInputs.audience && !contextFromAux.includes(`aud:${publicInputs.audience}`)) ||
-        (publicInputs.verifierNonce &&
-          !contextFromAux.includes(`nonce:${publicInputs.verifierNonce}`))
-      ) {
-        return { valid: false, reason: "audience or verifierNonce mismatch" };
-      }
+    // Exact match only: a substring check would let a proof bound to
+    // "aud:https://rp.example.evil" pass as bound to "aud:https://rp.example".
+    if (contextFromAux && publicInputs.credentialId && contextFromAux !== contextRebuilt) {
+      return { valid: false, reason: "audience or verifierNonce mismatch" };
     }
 
     if (!publicInputs.commitment) return { valid: false, reason: "missing commitment" };
@@ -464,3 +458,22 @@ export function verifyZkProof(
   }
 }
 
+/**
+ * Relying-party binding: a verifier must accept a proof only if it was bound
+ * to its own audience and to the nonce it issued. Omitted expectations are not
+ * checked, so callers that care about replay must pass both.
+ */
+export function checkRelyingPartyBinding(
+  publicInputs: Pick<ZkProofOutput["publicInputs"], "audience" | "verifierNonce">,
+  expected: { audience?: string; verifierNonce?: string },
+): { ok: boolean; reason?: string } {
+  const aud = expected.audience?.trim();
+  const nonce = expected.verifierNonce?.trim();
+  if (aud && publicInputs.audience !== aud) {
+    return { ok: false, reason: "proof is not bound to this relying party (audience mismatch)" };
+  }
+  if (nonce && publicInputs.verifierNonce !== nonce) {
+    return { ok: false, reason: "proof is not bound to this request (verifier nonce mismatch)" };
+  }
+  return { ok: true };
+}
