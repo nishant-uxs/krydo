@@ -8,7 +8,8 @@
 
 [![CI](https://github.com/nishant-uxs/krydo/actions/workflows/ci.yml/badge.svg)](https://github.com/nishant-uxs/krydo/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live-krydo.onrender.com-6366f1?style=for-the-badge&logo=render&logoColor=white)](https://krydo.onrender.com)
-[![tests](https://img.shields.io/badge/tests-154%20passing-brightgreen)](./server/crypto/sigma.test.ts)
+[![tests](https://img.shields.io/badge/tests-172%20passing-brightgreen)](./server/crypto/sigma.test.ts)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25376677.svg)](https://doi.org/10.5281/zenodo.25376677)
 [![Network: Sepolia](https://img.shields.io/badge/Network-Sepolia-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white)](https://sepolia.etherscan.io/address/0x0BE4fE934Ff4e9B24186C1cdd0cdFe0594209821)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e293b?style=for-the-badge)](./LICENSE)
 [![docs](https://img.shields.io/badge/docs-DOCUMENTATION.md-blue)](./DOCUMENTATION.md)
