@@ -1,0 +1,339 @@
+{
+  "at": "2026-12-18T08:43:56.081Z",
+  "kind": "automated multi-wallet system test (not a usability/SUS study)",
+  "network": "base-sepolia",
+  "chainId": 84532,
+  "contracts": {
+    "authority": "0x0BE4fE934Ff4e9B24186C1cdd0cdFe0594209821",
+    "credentials": "0xEdb9EB8966053B5dc7C6ec17C65673D919Ea77Cb"
+  },
+  "wallets": 15,
+  "successes": 15,
+  "successRate": 1,
+  "replayRejectedAll": true,
+  "stagesMs": {
+    "siwe": {
+      "n": 15,
+      "mean": 21.1,
+      "p50": 14.4,
+      "p95": 121.9
+    },
+    "issueConfirm": {
+      "n": 15,
+      "mean": 1318.3,
+      "p50": 1300.6,
+      "p95": 1441.8
+    },
+    "prove": {
+      "n": 15,
+      "mean": 1636.9,
+      "p50": 1638.8,
+      "p95": 1801.4
+    },
+    "verify": {
+      "n": 15,
+      "mean": 1923.1,
+      "p50": 1968,
+      "p95": 2047.3
+    }
+  },
+  "issueGas": {
+    "n": 15,
+    "mean": 272548.2,
+    "p50": 270269,
+    "p95": 304469
+  },
+  "revocation": {
+    "idx": 15,
+    "revokeGas": 53203,
+    "revokeTx": "0xc766bff5c05c7e3d6f8b4f0081be907c6a005e326a7e913aa74fcb9da89d65de",
+    "validAfterRevoke": false
+  },
+  "rows": [
+    {
+      "idx": 1,
+      "holder": "0x8F0ED5455dDE150cEb8Df1cB0C1E21745B7450A8",
+      "ok": true,
+      "stages": {
+        "siweMs": 121.92559999999958,
+        "issueConfirmMs": 1306.8487000000005,
+        "proveMs": 1551.9917000000005,
+        "verifyMs": 2016.398299999999
+      },
+      "issueGas": 304469,
+      "issueTx": "0xfdb45a1dc2cb5184dca9a7f82e9e7e92b538f6a50fddb140821aacbc6c9e9e70",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 2,
+      "holder": "0xB3Ae8F84f61A7597623F21C10Df1f4f43951A198",
+      "ok": true,
+      "stages": {
+        "siweMs": 16.35440000000017,
+        "issueConfirmMs": 1249.1154000000006,
+        "proveMs": 1489.6811000000016,
+        "verifyMs": 1860.186099999999
+      },
+      "issueGas": 270269,
+      "issueTx": "0x825b9c9ba42017f48cf7bc6a9681ed37246f6d53c6356bbe0b2ef711d3bb0454",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 3,
+      "holder": "0x37f381553E2e07E4A55D797d68cD6e0D41CBEDD6",
+      "ok": true,
+      "stages": {
+        "siweMs": 18.001100000001315,
+        "issueConfirmMs": 1334.7667000000001,
+        "proveMs": 1764.757099999999,
+        "verifyMs": 1974.1234999999979
+      },
+      "issueGas": 270269,
+      "issueTx": "0x0a7a80b2c5fb965d28a91ba961cbf8d2608c3f659aaf22d4d56d73a35459de86",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 4,
+      "holder": "0x6eA0fF300c4F2931F72cEed5e02760Ee2bD33CAf",
+      "ok": true,
+      "stages": {
+        "siweMs": 15.273799999999028,
+        "issueConfirmMs": 1277.1375000000007,
+        "proveMs": 1651.6648999999998,
+        "verifyMs": 1901.8048999999992
+      },
+      "issueGas": 270269,
+      "issueTx": "0x343868cc02f6a8046ab02f22568df2b107f157463ae3d71b0eb6024d84c64a95",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 5,
+      "holder": "0xfCE6c2e4833F215Bd196e2Ea5Ddc3d7927E517E2",
+      "ok": true,
+      "stages": {
+        "siweMs": 10.428400000000693,
+        "issueConfirmMs": 1415.1412999999993,
+        "proveMs": 1801.3630000000012,
+        "verifyMs": 2040.264299999999
+      },
+      "issueGas": 270269,
+      "issueTx": "0x37700a33f5f53659eed5bb3bf400f856e192d5ef23a688615f090062cbab4ca7",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 6,
+      "holder": "0x94680747BbbA006641284608cbf43c775B71922F",
+      "ok": true,
+      "stages": {
+        "siweMs": 13.265200000001641,
+        "issueConfirmMs": 1277.4494999999988,
+        "proveMs": 1561.5485000000044,
+        "verifyMs": 2047.294200000004
+      },
+      "issueGas": 270257,
+      "issueTx": "0x115270c11bd185b8270c2c7544b097836b8b48e897af0b13d812f5ef60be6555",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 7,
+      "holder": "0x9AD69B799738bd34DFa27eaB1d7E12caa5D1AfDf",
+      "ok": true,
+      "stages": {
+        "siweMs": 21.510800000003655,
+        "issueConfirmMs": 1271.4015,
+        "proveMs": 1548.569899999995,
+        "verifyMs": 1885.8102
+      },
+      "issueGas": 270269,
+      "issueTx": "0xfb39614e07e1d2db7ad9fafd97fc7ea30ee95435cc0cb84d412dc71d1bf4a431",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 8,
+      "holder": "0x3bdf566d16E1F5A1DB4C598dF33c5D3Dec75dBf2",
+      "ok": true,
+      "stages": {
+        "siweMs": 14.354299999999057,
+        "issueConfirmMs": 1277.939099999996,
+        "proveMs": 1699.9735999999975,
+        "verifyMs": 1706.0662000000011
+      },
+      "issueGas": 270269,
+      "issueTx": "0x0bd3e8df1d0a45af4d42368387ff65b793d495089b5740041fb4ef6b7d764dc8",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 9,
+      "holder": "0xf304b903095A5f64BD669DE2097A816FfA3077a9",
+      "ok": true,
+      "stages": {
+        "siweMs": 17.202999999994063,
+        "issueConfirmMs": 1441.8413,
+        "proveMs": 1619.4141000000018,
+        "verifyMs": 1997.8670999999958
+      },
+      "issueGas": 270269,
+      "issueTx": "0x7c600b1013b69053073119ba7ddac3b88329b2d065c49b32964970d35024e44e",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 10,
+      "holder": "0x5B557E4C7FC6d1d01b82fA9d0827CD8B8fCF0C89",
+      "ok": true,
+      "stages": {
+        "siweMs": 9.972899999993388,
+        "issueConfirmMs": 1286.6371999999974,
+        "proveMs": 1599.2905000000028,
+        "verifyMs": 1967.9676999999938
+      },
+      "issueGas": 270269,
+      "issueTx": "0x3cb98569cf4e3979fea4537628be59b64b7ed2e6d4644b07889c83211a683e8b",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 11,
+      "holder": "0xC9304934217bb89c1E19Fc5D3b0c17c37bf3322E",
+      "ok": true,
+      "stages": {
+        "siweMs": 15.140500000001339,
+        "issueConfirmMs": 1354.0722999999998,
+        "proveMs": 1677.945599999999,
+        "verifyMs": 1879.2004000000015
+      },
+      "issueGas": 270269,
+      "issueTx": "0xe5a7a99515c3cdf730225c124856696ccf5a20d33e6500e59ec01c0b197d4a27",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 12,
+      "holder": "0xAd9C1f7dFc84d69D80609DC335dAdD7C6703154a",
+      "ok": true,
+      "stages": {
+        "siweMs": 12.885600000001432,
+        "issueConfirmMs": 1337.9083000000028,
+        "proveMs": 1787.0887000000002,
+        "verifyMs": 1773.5550999999905
+      },
+      "issueGas": 270269,
+      "issueTx": "0xb89c917309e83c4af592975764e327aaa530b2590926505abf93ac232cc239f6",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 13,
+      "holder": "0x1196b6885Abf688A470706Ad90b8B1904c60A05D",
+      "ok": true,
+      "stages": {
+        "siweMs": 8.642999999996391,
+        "issueConfirmMs": 1300.6100000000006,
+        "proveMs": 1708.604999999996,
+        "verifyMs": 2037.6462000000029
+      },
+      "issueGas": 270269,
+      "issueTx": "0x15372fcac7c396a3ed23c635c9e11298f6e22b3f243f01174631acc65a228bcc",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 14,
+      "holder": "0x8D9D429A1E9D4567104234C07a12b69C793E2A1c",
+      "ok": true,
+      "stages": {
+        "siweMs": 11.692699999999604,
+        "issueConfirmMs": 1354.7595000000001,
+        "proveMs": 1452.5898999999918,
+        "verifyMs": 1735.7676999999967
+      },
+      "issueGas": 270269,
+      "issueTx": "0xeb2da27599789bea4bce9c0971d2c4496ba259c7364bac8f539a609189a00799",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    },
+    {
+      "idx": 15,
+      "holder": "0x8B523Eb0304542D1ef17C6FbCCdB02B91Eb29a4e",
+      "ok": true,
+      "stages": {
+        "siweMs": 10.423700000013923,
+        "issueConfirmMs": 1288.2177999999985,
+        "proveMs": 1638.7825000000012,
+        "verifyMs": 2021.9668999999994
+      },
+      "issueGas": 270269,
+      "issueTx": "0x32a213a70b7a72b658bcd456ca315692b07b8d6fe3cadb05e26e141aececb72f",
+      "verified": {
+        "crypto": true,
+        "attOk": true,
+        "chainOk": true
+      },
+      "replayRejected": true
+    }
+  ]
+}
