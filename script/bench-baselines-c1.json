@@ -1,0 +1,50 @@
+{
+  "n": 10,
+  "warmup": 2,
+  "node": "v22.19.0",
+  "platform": "win32",
+  "claim": "same-hardware C1: Krydo sigma range vs bulletproof-js compressed 32-bit range on secp256k1",
+  "krydo_range_above": {
+    "proveMs": {
+      "mean": 1230.3,
+      "sd": 34.56,
+      "p50": 1233.03,
+      "p95": 1262.19,
+      "p99": 1262.19
+    },
+    "verifyMs": {
+      "mean": 1225.09,
+      "sd": 43.46,
+      "p50": 1197.18,
+      "p95": 1269.28,
+      "p99": 1269.28
+    },
+    "bytes": 16502
+  },
+  "bulletproofs_js_32bit": {
+    "proveMs": {
+      "mean": 595.44,
+      "sd": 23.07,
+      "p50": 595.78,
+      "p95": 607.23,
+      "p99": 607.23
+    },
+    "verifyMs": {
+      "mean": 402.89,
+      "sd": 22.95,
+      "p50": 406.68,
+      "p95": 421.05,
+      "p99": 421.05
+    },
+    "bytes": 2974
+  },
+  "groth16_circom": {
+    "status": "stub_only",
+    "path": "baselines/age_gte.circom",
+    "note": "circom binary not on PATH; not timed"
+  },
+  "anoncreds_bbs": {
+    "status": "literature_only",
+    "note": "no same-HW run"
+  }
+}
