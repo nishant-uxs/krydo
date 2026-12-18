@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "title": "Krydo: Hybrid On-Chain Anchoring and Trusted-Setup-Free Zero-Knowledge Predicates for Verifiable Credentials on Ethereum (software and measurement artifacts)",
+  "description": "Source code, smart contracts, deployment receipts (Sepolia, Base Sepolia, Arbitrum Sepolia), and benchmark outputs for Krydo, a hybrid verifiable-credential infrastructure on Ethereum. Includes receipt-level gas measurements, warmed n=100 proof latency samples, same-hardware baselines (Bulletproofs, Groth16 via Circom, BBS+), multisignature authority, salted private anchors, Merkle batch anchoring, an automated fifteen-wallet end-to-end run, VC interoperability checks, and a SUS usability-study kit. See report/REPRODUCIBILITY.md for how to reproduce each measurement.",
+  "creators": [
+    { "name": "Kumar, Vimal", "affiliation": "Bennett University" },
+    { "name": "Agarwal, Nishant", "affiliation": "Bennett University" },
+    { "name": "Agrahari, Adarsh", "affiliation": "Bennett University" }
+  ],
+  "keywords": [
+    "verifiable credentials",
+    "self-sovereign identity",
+    "zero-knowledge proofs",
+    "sigma protocols",
+    "Pedersen commitments",
+    "Ethereum",
+    "smart contracts"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
