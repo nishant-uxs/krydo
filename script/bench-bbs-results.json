@@ -1,0 +1,30 @@
+{
+  "n": 20,
+  "warmup": 3,
+  "node": "v22.19.0",
+  "library": "@mattrglobal/bbs-signatures",
+  "curve": "BLS12-381",
+  "messages": 4,
+  "revealed": 2,
+  "signMs": {
+    "mean": 17.46,
+    "p50": 17.23,
+    "p95": 19.55
+  },
+  "verifyMs": {
+    "mean": 39.51,
+    "p50": 39.57,
+    "p95": 44.42
+  },
+  "selectiveDiscloseProveMs": {
+    "mean": 63.73,
+    "p50": 64.41,
+    "p95": 70.29
+  },
+  "selectiveDiscloseVerifyMs": {
+    "mean": 45,
+    "p50": 46.25,
+    "p95": 48.04
+  },
+  "proofBytes": 447
+}
