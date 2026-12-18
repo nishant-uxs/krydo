@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-17T20:49:12.446Z",
+  "rows": [
+    {
+      "name": "KrydoAuthority",
+      "file": "KrydoAuthority.sol",
+      "bytecodeBytes": 2747,
+      "creationGasEstimate": 565207,
+      "external": {
+        "addIssuer(address,string)": "infinite",
+        "getIssuerAt(uint256)": "6753",
+        "getIssuerCount()": "2301",
+        "getIssuerInfo(address)": "infinite",
+        "isIssuer(address)": "2590",
+        "issuerList(uint256)": "4645",
+        "issuerRegistry(address)": "infinite",
+        "revokeIssuer(address)": "52516",
+        "rootAuthority()": "2324"
+      }
+    },
+    {
+      "name": "KrydoAuthorityMultisig",
+      "file": "KrydoAuthorityMultisig.sol",
+      "bytecodeBytes": 5316,
+      "creationGasEstimate": null,
+      "external": {
+        "OWNER_COUNT()": "225",
+        "THRESHOLD()": "226",
+        "addIssuer(address,string)": "721",
+        "approvalCount(bytes32)": "2539",
+        "approvals(bytes32,address)": "2715",
+        "confirmAddIssuer(address,string)": "infinite",
+        "confirmRevokeIssuer(address)": "infinite",
+        "executed(bytes32)": "2491",
+        "getIssuerAt(uint256)": "6798",
+        "getIssuerCount()": "2402",
+        "getIssuerInfo(address)": "infinite",
+        "isIssuer(address)": "2591",
+        "isOwner(address)": "6966",
+        "issuerList(uint256)": "4623",
+        "issuerRegistry(address)": "infinite",
+        "owners(uint256)": "2489",
+        "proposeAddIssuer(address,string)": "infinite",
+        "proposeRevokeIssuer(address)": "infinite",
+        "revokeIssuer(address)": "445",
+        "rootAuthority()": "2407"
+      }
+    },
+    {
+      "name": "IKrydoAuthority",
+      "file": "KrydoCredentials.sol",
+      "bytecodeBytes": 0,
+      "creationGasEstimate": null,
+      "external": null
+    },
+    {
+      "name": "KrydoCredentials",
+      "file": "KrydoCredentials.sol",
+      "bytecodeBytes": 4529,
+      "creationGasEstimate": null,
+      "external": {
+        "authority()": "2402",
+        "credentialHashes(uint256)": "4672",
+        "credentials(bytes32)": "infinite",
+        "getCredentialCount()": "2347",
+        "getHolderCredentialAt(address,uint256)": "7020",
+        "getHolderCredentialCount(address)": "2605",
+        "getIssuerCredentialAt(address,uint256)": "6977",
+        "getIssuerCredentialCount(address)": "2562",
+        "holderCredentials(address,uint256)": "4742",
+        "issueCredential(bytes32,address,string,string)": "infinite",
+        "issuerCredentials(address,uint256)": "4720",
+        "revokeCredential(bytes32)": "infinite",
+        "verifyCredential(bytes32)": "infinite"
+      }
+    },
+    {
+      "name": "IKrydoAuthorityPriv",
+      "file": "KrydoCredentialsPrivate.sol",
+      "bytecodeBytes": 0,
+      "creationGasEstimate": null,
+      "external": null
+    },
+    {
+      "name": "KrydoCredentialsPrivate",
+      "file": "KrydoCredentialsPrivate.sol",
+      "bytecodeBytes": 3283,
+      "creationGasEstimate": null,
+      "external": {
+        "authority()": "2379",
+        "credentialHashes(uint256)": "4561",
+        "credentials(bytes32)": "17581",
+        "getCredentialCount()": "2347",
+        "holderCredentials(address,uint256)": "4742",
+        "issueCredential(bytes32,address,bytes32,bytes32,bytes32)": "infinite",
+        "issuerCredentials(address,uint256)": "4720",
+        "matchesClaimType(bytes32,bytes32,string)": "infinite",
+        "revokeCredential(bytes32)": "infinite",
+        "verifyCredential(bytes32)": "infinite"
+      }
+    }
+  ]
+}
