@@ -1,0 +1,34 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x4Debe0136310df354CE1E8846799409d37f704cB",
+  "owners": [
+    "0x4Debe0136310df354CE1E8846799409d37f704cB",
+    "0x6b141CE87ae2b9966b626BF2c59393Af5976cB83",
+    "0x2959D0C546eefb619fdBb6DE23c65d1136bF75bc"
+  ],
+  "note": "Ephemeral owners 1–2 were in-memory only for gas measurement; rotate before production.",
+  "deployedAt": "2026-12-17T21:09:01.614Z",
+  "gas": {
+    "multisigDeployEstimate": "7952338",
+    "multisigDeployUsed": "7888563",
+    "privateDeployEstimate": "5232306",
+    "privateDeployUsed": "5189949",
+    "proposeAddIssuerUsed": "246581",
+    "confirmAddIssuerUsed": "814459",
+    "privateIssueCredentialUsed": "1462562",
+    "maxFeePerGas": "52"
+  },
+  "contracts": {
+    "KrydoAuthorityMultisig": "0x7756cB7e99Ca0e3Bfab5238303Ad2865bD3c51Bf",
+    "KrydoCredentialsPrivate": "0x77Eb7162b651aEA951b6310EB98Fdc962AfCC037"
+  },
+  "txHashes": {
+    "fundOwner1": "0x73d20dd7e356d7737d0f366b5b288fc297013518797862d09deace8e283a2a60",
+    "multisig": "0xa68d0cfd550d7fec9ef44ef207d0807c94838c30b11e245fb6e9806947479aa6",
+    "private": "0x666a980fe8ec946941ef7e8142237876763ac026e24f98dae2bb02926e0681e8",
+    "proposeAddIssuer": "0x00e6552cb3355b155be40cec284704f3e793eb274f9559f5e28e88994fde92b5",
+    "confirmAddIssuer": "0x5e18254b0a2605c03226b32aaede6f8977ca8f07e8d394a30e3eeba25cd6978c",
+    "privateIssue": "0x5f09e60d48ab8b6a3b3b33bbb404c5a5f2c9ca3398c87ddb71c93de31d1bf525"
+  }
+}
