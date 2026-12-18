@@ -1,0 +1,51 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2"
+  ],
+  "type": [
+    "VerifiablePresentation"
+  ],
+  "holder": "did:pkh:eip155:11155111:0x2222222222222222222222222222222222222222",
+  "verifiableCredential": [
+    {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2"
+      ],
+      "type": [
+        "VerifiableCredential",
+        "DegreeCredential"
+      ],
+      "issuer": "did:pkh:eip155:11155111:0x1111111111111111111111111111111111111111",
+      "validFrom": "2026-12-18T09:09:58.433Z",
+      "credentialSubject": {
+        "id": "did:pkh:eip155:11155111:0x2222222222222222222222222222222222222222",
+        "degree": "BTech",
+        "university": "Bennett"
+      }
+    }
+  ],
+  "proof": {
+    "type": "KrydoSigmaPresentation2025",
+    "proofData": {
+      "protocol": "krydo-zkp-v2",
+      "version": "2.0.0",
+      "auxiliaryData": {
+        "encoding": "int",
+        "context": "cred:interop-1|type:equality|aud:https://verifier-a.example|nonce:nonce-a-1",
+        "equalityProof": {
+          "blinding": "d09231f990d71ad705381c9a7360ecba086b5d5020d0eda80dd5d8b94d1221cd"
+        },
+        "targetScalar": "720"
+      }
+    },
+    "publicInputs": {
+      "proofType": "equality",
+      "targetValue": "720",
+      "commitment": "031285895e6ce3345a0065e03697153bfe925a56819792d22daf827a68df43ba69",
+      "timestamp": 1797584998511,
+      "audience": "https://verifier-a.example",
+      "verifierNonce": "nonce-a-1",
+      "credentialId": "interop-1"
+    }
+  }
+}

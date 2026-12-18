@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-18T09:10:01.062Z",
+  "checks": [
+    {
+      "name": "did:pkh round-trip",
+      "ok": true
+    },
+    {
+      "name": "VC 2.0 shape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "verifier-A accepts audience-bound proof",
+      "ok": true
+    },
+    {
+      "name": "verifier-B rejects swapped audience",
+      "ok": true,
+      "detail": "audience or verifierNonce mismatch"
+    },
+    {
+      "name": "verifier rejects swapped nonce",
+      "ok": true,
+      "detail": "audience or verifierNonce mismatch"
+    },
+    {
+      "name": "range proof dual-verify",
+      "ok": true
+    }
+  ],
+  "allOk": true,
+  "presentationPath": "script/vc-interop-presentation.json",
+  "note": "Not a substitute for the official W3C VC test suite CI; covers Krydo interop surface."
+}
