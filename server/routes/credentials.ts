@@ -126,6 +126,39 @@ export function registerCredentialRoutes(app: Express) {
 
         const result = await storage.createCredential(data);
 
+        // Issuer-attested Pedersen commitment bound at issuance.
+        // Signed with DEPLOYER_PRIVATE_KEY when that key's address matches the
+        // issuing wallet (typical Sepolia lab setup). Otherwise attestation is
+        // skipped and proof generation falls back to ephemeral commitments.
+        let credentialOut = result.credential;
+        try {
+          const pk = process.env.DEPLOYER_PRIVATE_KEY;
+          const claimVal = (data.claimData as { value?: string } | null)?.value;
+          if (pk && claimVal !== undefined && claimVal !== null && String(claimVal).length > 0) {
+            const { ethers } = await import("ethers");
+            const { createAttestedCommitmentAsync, attachAttestationToClaimData } =
+              await import("../crypto/commitment-attest");
+            const signerAddr = new ethers.Wallet(pk).address;
+            if (signerAddr.toLowerCase() === data.issuerAddress.toLowerCase()) {
+              const att = await createAttestedCommitmentAsync({
+                claimValue: String(claimVal),
+                credentialHash: result.credential.credentialHash,
+                holderAddress: data.holderAddress,
+                claimType: data.claimType,
+                issuerAddress: data.issuerAddress,
+                signerPrivateKey: pk,
+              });
+              const nextClaim = attachAttestationToClaimData(data.claimData, att);
+              credentialOut = await storage.updateCredentialClaimData(
+                result.credential.id,
+                nextClaim,
+              );
+            }
+          }
+        } catch (attestErr: any) {
+          log.warn({ err: attestErr?.message }, "commitment attestation skipped");
+        }
+
         let finalTxHash = result.tx.txHash;
         let finalBlockNumber = result.tx.blockNumber;
         if (clientTxHash) {
@@ -149,7 +182,7 @@ export function registerCredentialRoutes(app: Express) {
           }
         }
 
-        res.json({ ...result.credential, txHash: finalTxHash, blockNumber: finalBlockNumber });
+        res.json({ ...credentialOut, txHash: finalTxHash, blockNumber: finalBlockNumber });
       } catch (error: any) {
         if (error instanceof z.ZodError) {
           return res.status(400).json({ message: error.errors[0].message });

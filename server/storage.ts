@@ -204,6 +204,7 @@ export interface IStorage {
   getCredentialById(id: string): Promise<Credential | undefined>;
   getCredentialByHash(hash: string): Promise<Credential | undefined>;
   createCredential(cred: InsertCredential): Promise<{ credential: Credential; tx: Transaction }>;
+  updateCredentialClaimData(id: string, claimData: unknown): Promise<Credential>;
   revokeCredential(id: string, revokedBy: string): Promise<{ credential: Credential; tx: Transaction }>;
 
   updateTransactionTxHash(id: string, txHash: string): Promise<void>;
@@ -542,6 +543,12 @@ export class FirestoreStorage implements IStorage {
       credential: credentialFromDoc(id, payload),
       tx: transactionFromDoc(txId, txPayload),
     };
+  }
+
+  async updateCredentialClaimData(id: string, claimData: unknown): Promise<Credential> {
+    await collections.credentials.doc(id).update({ claimData: claimData ?? null });
+    const doc = await collections.credentials.doc(id).get();
+    return credentialFromDoc(doc.id, doc.data());
   }
 
   async revokeCredential(id: string, revokedBy: string): Promise<{ credential: Credential; tx: Transaction }> {
