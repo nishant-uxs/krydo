@@ -1,0 +1,178 @@
+{
+  "contractName": "KrydoMerkleBatch",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_authority",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "poster",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "batchSizeHint",
+          "type": "uint256"
+        }
+      ],
+      "name": "RootAnchored",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "batchSizeHint",
+          "type": "uint256"
+        }
+      ],
+      "name": "anchorRoot",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "anchoredRoots",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "authority",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rootCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "rootedAt",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "roots",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "leaf",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "proof",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "verifyInclusion",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600e575f5ffd5b506040516104f63803806104f6833981016040819052602b91604e565b5f80546001600160a01b0319166001600160a01b03929092169190911790556079565b5f60208284031215605d575f5ffd5b81516001600160a01b03811681146072575f5ffd5b9392505050565b610470806100865f395ff3fe608060405234801561000f575f5ffd5b506004361061007a575f3560e01c8063b4e6bbf211610058578063b4e6bbf2146100db578063bf7e214f146100f0578063c2b40ae41461011a578063ce993b8c1461012d575f5ffd5b80631239eafc1461007e57806321111bb4146100b0578063857d608f146100b8575b5f5ffd5b61009d61008c366004610370565b60026020525f908152604090205481565b6040519081526020015b60405180910390f35b60035461009d565b6100cb6100c6366004610387565b61014f565b60405190151581526020016100a7565b6100ee6100e9366004610406565b6101f1565b005b5f54610102906001600160a01b031681565b6040516001600160a01b0390911681526020016100a7565b61009d610128366004610370565b610351565b6100cb61013b366004610370565b60016020525f908152604090205460ff1681565b5f84815b838110156101e5575f85858381811061016e5761016e610426565b9050602002013590508083116101af5760408051602081018590529081018290526060016040516020818303038152906040528051906020012092506101dc565b60408051602081018390529081018490526060016040516020818303038152906040528051906020012092505b50600101610153565b50909314949350505050565b336102305760405162461bcd60e51b8152600401610227906020808252600490820152637a65726f60e01b604082015260600190565b60405180910390fd5b8161026a5760405162461bcd60e51b815260206004820152600a602482015269195b5c1d1e481c9bdbdd60b21b6044820152606401610227565b5f8281526001602052604090205460ff16156102bb5760405162461bcd60e51b815260206004820152601060248201526f185b1c9958591e48185b98da1bdc995960821b6044820152606401610227565b5f828152600160208181526040808420805460ff1916841790556002825280842042908190556003805494850181559094527fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b90920185905581519283528201839052339184917fc74fc123197ffa9e980f66ce3cbd4f5fe1c4ef50b769ce9e1c43bbb826cef57f910160405180910390a35050565b60038181548110610360575f80fd5b5f91825260209091200154905081565b5f60208284031215610380575f5ffd5b5035919050565b5f5f5f5f6060858703121561039a575f5ffd5b8435935060208501359250604085013567ffffffffffffffff8111156103be575f5ffd5b8501601f810187136103ce575f5ffd5b803567ffffffffffffffff8111156103e4575f5ffd5b8760208260051b84010111156103f8575f5ffd5b949793965060200194505050565b5f5f60408385031215610417575f5ffd5b50508035926020909101359150565b634e487b7160e01b5f52603260045260245ffdfea2646970667358221220366d37fedc9ec4eebca3dffdf31b00d3681925b62a551a272f1c7420f7600d5164736f6c63430008220033"
+}
