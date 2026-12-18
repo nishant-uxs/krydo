@@ -1,5 +1,5 @@
-import crypto from "crypto";
-import { G, H, Point, modN, pointToHex, pointFromHex } from "./crypto/ec.js";
+import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
+import { G, H, Point, modN, pointToHex, pointFromHex, randomScalar, sha256 } from "./crypto/ec.js";
 import { commit, valueOnly } from "./crypto/pedersen.js";
 import {
   proveRange, verifyRange, type RangeProof,
@@ -43,6 +43,19 @@ export interface ZkProofRequest {
   memberSet?: string[];
   selectedFields?: string[];
   allFields?: Record<string, string>;
+  /**
+   * Audience binding. Bound into the Fiat–Shamir context so
+   * a proof URL cannot be replayed at a different relying party.
+   */
+  audience?: string;
+  verifierNonce?: string;
+  /**
+   * Issuer-attested commitment. When set, the engine reuses
+   * the issuance blinding instead of sampling a fresh r, so the proven C is
+   * exactly the issuer-signed commitment.
+   */
+  fixedBlindingHex?: string;
+  expectedCommitment?: string;
 }
 
 export interface ZkProofOutput {
@@ -61,6 +74,9 @@ export interface ZkProofOutput {
     fieldCommitments?: Record<string, string>;
     commitment: string;
     timestamp: number;
+    audience?: string;
+    verifierNonce?: string;
+    credentialId?: string;
   };
   /**
    * Truthfulness flag the prover produces. This is NOT what the verifier relies
@@ -97,26 +113,40 @@ function encodeValue(raw: string): { scalar: bigint; encoding: "int" | "shifted_
   }
   // Fallback: SHA-256 into a 32-bit scalar (keeps equality/membership meaningful
   // across string domains; ranges are not meaningful for hashed values).
-  const digest = crypto.createHash("sha256").update(s).digest();
-  const h = BigInt("0x" + digest.subarray(0, 4).toString("hex")); // 32-bit window
+  const digest = sha256(utf8ToBytes(s));
+  const h = BigInt("0x" + bytesToHex(digest.subarray(0, 4))); // 32-bit window
   return { scalar: h, encoding: "hashed" };
 }
 
 function randomBlinding(): bigint {
-  // crypto.randomBytes(32) mod N — same as server/crypto/ec.ts randomScalar
-  // but kept local to avoid circular import.
-  const bytes = crypto.randomBytes(32);
-  return modN(BigInt("0x" + bytes.toString("hex")));
+  // Browser-safe: noble/secp256k1 CSPRNG via ec.randomScalar (no node:crypto).
+  return randomScalar();
 }
 
 // ---------- proof generation ----------
 
 export function generateZkProof(request: ZkProofRequest): ZkProofOutput {
   const { scalar: v, encoding } = encodeValue(request.claimValue);
-  const r = randomBlinding();
+  const r = request.fixedBlindingHex
+    ? modN(BigInt("0x" + request.fixedBlindingHex.replace(/^0x/, "")))
+    : randomBlinding();
   const { point: C } = commit(v, r);
   const commitmentHex = pointToHex(C);
-  const context = `cred:${request.credentialId}|type:${request.proofType}`;
+  if (request.expectedCommitment && request.expectedCommitment !== commitmentHex) {
+    throw new Error(
+      "Issuance commitment mismatch: claim value does not open the issuer-attested commitment",
+    );
+  }
+  const audience = request.audience?.trim() || "";
+  const verifierNonce = request.verifierNonce?.trim() || "";
+  const context = [
+    `cred:${request.credentialId}`,
+    `type:${request.proofType}`,
+    audience ? `aud:${audience}` : "",
+    verifierNonce ? `nonce:${verifierNonce}` : "",
+  ]
+    .filter(Boolean)
+    .join("|");
 
   const auxiliaryData: Record<string, unknown> = { encoding, context };
   let verified = false;
@@ -280,6 +310,9 @@ export function generateZkProof(request: ZkProofRequest): ZkProofOutput {
         : undefined,
       commitment: commitmentHex,
       timestamp: Date.now(),
+      audience: audience || undefined,
+      verifierNonce: verifierNonce || undefined,
+      credentialId: request.credentialId,
     },
     verified,
   };
@@ -306,7 +339,27 @@ export function verifyZkProof(
     // leaking). Verifier gets it separately and passes it in as the context.
     // For self-contained verification we approximate it via proofType only; the
     // route-level verifier should additionally re-derive the full context.
-    const context = aux.context as string ?? `cred:unknown|type:${proofType}`;
+    const contextFromAux = aux.context as string | undefined;
+    const contextRebuilt = [
+      `cred:${publicInputs.credentialId ?? "unknown"}`,
+      `type:${proofType}`,
+      publicInputs.audience ? `aud:${publicInputs.audience}` : "",
+      publicInputs.verifierNonce ? `nonce:${publicInputs.verifierNonce}` : "",
+    ]
+      .filter(Boolean)
+      .join("|");
+    const context = contextFromAux ?? contextRebuilt;
+    if (contextFromAux && contextFromAux !== contextRebuilt && publicInputs.credentialId) {
+      // Prefer explicit aux.context (prover transcript) but reject when the
+      // public audience/nonce do not match what was proven.
+      if (
+        (publicInputs.audience && !contextFromAux.includes(`aud:${publicInputs.audience}`)) ||
+        (publicInputs.verifierNonce &&
+          !contextFromAux.includes(`nonce:${publicInputs.verifierNonce}`))
+      ) {
+        return { valid: false, reason: "audience or verifierNonce mismatch" };
+      }
+    }
 
     if (!publicInputs.commitment) return { valid: false, reason: "missing commitment" };
     const C = pointFromHex(publicInputs.commitment);
@@ -410,3 +463,4 @@ export function verifyZkProof(
     return { valid: false, reason: `verification error: ${err.message}` };
   }
 }
+
