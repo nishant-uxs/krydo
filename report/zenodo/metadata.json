@@ -1,0 +1,21 @@
+{
+  "title": "Krydo: Hybrid Decentralized Infrastructure for Verifiable Credentials with Non-Interactive Zero-Knowledge Proofs on Ethereum — Measurement Artifacts",
+  "upload_type": "software",
+  "description": "Source code, Sepolia/Base deployment receipts, and bench JSON accompanying the Krydo IEEE journal manuscript. Includes gas measurements, n=100 proof latency samples, same-hardware baselines (Bulletproofs-JS, Circom/Groth16, BBS+), Merkle batch, and VC interop checks. MIT licensed.",
+  "creators": [
+    { "name": "Kumar, Vimal", "affiliation": "Bennett University" },
+    { "name": "Agarwal, Nishant", "affiliation": "Bennett University" },
+    { "name": "Agrahari, Adarsh", "affiliation": "Bennett University" }
+  ],
+  "keywords": [
+    "verifiable credentials",
+    "zero-knowledge",
+    "Ethereum",
+    "Sepolia",
+    "self-sovereign identity",
+    "sigma protocols"
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "notes": "Replace related_identifiers once the preprint/journal DOI exists. Exclude secrets from the upload zip."
+}
