@@ -27,6 +27,9 @@ export function registerZkRoutes(app: Express) {
         targetValue: z.string().max(1024).optional(),
         memberSet: z.array(z.string().max(256)).max(1024).optional(),
         selectedFields: z.array(z.string().max(64)).max(64).optional(),
+        // Audience binding: verifier origin / RP id + single-use nonce.
+        audience: z.string().trim().min(1).max(256).optional(),
+        verifierNonce: z.string().trim().min(8).max(128).optional(),
         // Proof TTL in days. Defaults to 30 (matches credential-review SLAs
         // most fintech counterparties operate on). Cap at 365 so stale
         // proofs don't linger forever.
@@ -95,6 +98,19 @@ export function registerZkRoutes(app: Express) {
       if (claimData?.fields) allFields = claimData.fields;
       else if (claimData?.value) allFields = { value: claimData.value };
 
+      // Prefer issuer-attested commitment when present.
+      const { readAttestedCommitment, verifyAttestedCommitment } = await import(
+        "../crypto/commitment-attest"
+      );
+      const att = readAttestedCommitment(credential.claimData);
+      if (att) {
+        if (!verifyAttestedCommitment(att, credential.issuerAddress)) {
+          return res.status(400).json({
+            message: "Issuer commitment attestation failed verification",
+          });
+        }
+      }
+
       let proof: ReturnType<typeof generateZkProof>;
       try {
         proof = generateZkProof({
@@ -106,6 +122,10 @@ export function registerZkRoutes(app: Express) {
           memberSet: data.memberSet,
           selectedFields: data.selectedFields,
           allFields,
+          audience: data.audience,
+          verifierNonce: data.verifierNonce,
+          fixedBlindingHex: att?.blinding,
+          expectedCommitment: att?.commitment,
         });
       } catch (engineErr: any) {
         // The ZK engine throws for caller-correctable mistakes like
