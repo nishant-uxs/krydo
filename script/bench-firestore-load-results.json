@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "concurrency": 8,
+  "perWorker": 10,
+  "totalOps": 80,
+  "wallMs": 13048.96,
+  "throughputOpsPerSec": 6.13,
+  "latencyMs": {
+    "mean": 1065.22,
+    "p50": 372.82,
+    "p95": 4082.54,
+    "p99": 4114.17
+  },
+  "collection": "credentials"
+}
