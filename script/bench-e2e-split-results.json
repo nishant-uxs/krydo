@@ -1,0 +1,31 @@
+{
+  "n": 20,
+  "warmup": 3,
+  "node": "v22.19.0",
+  "cryptoProveMs": {
+    "mean": 739.25,
+    "p50": 719.95,
+    "p95": 802.19,
+    "p99": 802.19
+  },
+  "cryptoVerifyMs": {
+    "mean": 737.9,
+    "p50": 727.93,
+    "p95": 814.2,
+    "p99": 814.2
+  },
+  "mockFirestoreReadMs": {
+    "mean": 0,
+    "p50": 0,
+    "p95": 0,
+    "p99": 0
+  },
+  "encryptedLocalIpfsRoundtripMs": {
+    "mean": 0.4,
+    "p50": 0.34,
+    "p95": 0.73,
+    "p99": 0.73
+  },
+  "note": "RPC omitted unless RPC_URL wired; mock DB is in-process Map (lower bound).",
+  "samplesRetained": false
+}

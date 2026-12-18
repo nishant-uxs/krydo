@@ -1,0 +1,30 @@
+{
+  "n": 50,
+  "node": "v22.19.0",
+  "rpc": "sepolia eth_blockNumber",
+  "sepoliaRpcMs": {
+    "mean": 0.05,
+    "p50": 0.05,
+    "p95": 0.08,
+    "p99": 0.13
+  },
+  "mockDbMs": {
+    "mean": 0,
+    "p50": 0,
+    "p95": 0,
+    "p99": 0
+  },
+  "equalityProveMs": {
+    "mean": 9.26,
+    "p50": 9.18,
+    "p95": 10.79,
+    "p99": 11.69
+  },
+  "equalityVerifyMs": {
+    "mean": 8.9,
+    "p50": 8.92,
+    "p95": 10.48,
+    "p99": 11.05
+  },
+  "note": "Equality used so RPC variance is visible; range would dominate prove (~0.78s)."
+}
