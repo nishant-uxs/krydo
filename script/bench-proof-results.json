@@ -1,0 +1,81 @@
+{
+  "n": 100,
+  "warmup": 5,
+  "node": "v22.19.0",
+  "platform": "win32",
+  "arch": "x64",
+  "note": "Local cryptographic microbench only (no RPC/Firestore). After WARMUP discarded runs.",
+  "rawSamples": "script/bench-samples-*.json",
+  "rows": [
+    {
+      "name": "range_above",
+      "proveMean": 781.88,
+      "proveSd": 164.61,
+      "proveP50": 713.82,
+      "proveP95": 1230.58,
+      "proveP99": 1258.44,
+      "verifyMean": 1132.81,
+      "verifySd": 212.9,
+      "verifyP50": 1175.2,
+      "verifyP95": 1373.03,
+      "verifyP99": 1646.65,
+      "bytes": 16502
+    },
+    {
+      "name": "range_below",
+      "proveMean": 1124.12,
+      "proveSd": 140.43,
+      "proveP50": 1149.62,
+      "proveP95": 1284.58,
+      "proveP99": 1454.04,
+      "verifyMean": 1145.93,
+      "verifySd": 77.46,
+      "verifyP50": 1158.99,
+      "verifyP95": 1216.54,
+      "verifyP99": 1281.06,
+      "bytes": 16502
+    },
+    {
+      "name": "equality",
+      "proveMean": 8.24,
+      "proveSd": 4.46,
+      "proveP50": 6.64,
+      "proveP95": 15.91,
+      "proveP99": 20.4,
+      "verifyMean": 8.54,
+      "verifySd": 2.31,
+      "verifyP50": 8.39,
+      "verifyP95": 11.01,
+      "verifyP99": 19.71,
+      "bytes": 231
+    },
+    {
+      "name": "membership",
+      "proveMean": 63.18,
+      "proveSd": 3.74,
+      "proveP50": 63.29,
+      "proveP95": 67.33,
+      "proveP99": 71.4,
+      "verifyMean": 61.2,
+      "verifySd": 8.45,
+      "verifyP50": 59.82,
+      "verifyP95": 69.92,
+      "verifyP99": 98.5,
+      "bytes": 1007
+    },
+    {
+      "name": "sel_disclosure_3of6",
+      "proveMean": 44.68,
+      "proveSd": 10.16,
+      "proveP50": 40.04,
+      "proveP95": 60.93,
+      "proveP99": 71.57,
+      "verifyMean": 24.31,
+      "verifySd": 1.99,
+      "verifyP50": 24.54,
+      "verifyP95": 27.21,
+      "verifyP99": 28.58,
+      "bytes": 930
+    }
+  ]
+}
