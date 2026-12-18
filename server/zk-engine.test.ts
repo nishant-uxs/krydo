@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { generateZkProof, verifyZkProof } from "./zk-engine";
+import { generateZkProof, verifyZkProof, checkRelyingPartyBinding } from "./zk-engine";
 
 /**
  * End-to-end zk-engine tests: generate a proof for every supported proof type,
@@ -270,5 +270,56 @@ describe("zk-engine â€” proof generation + verification", () => {
       const badInputs = { ...p.publicInputs, proofType: "totally-fake" };
       expect(verifyZkProof(p.proofData, badInputs).valid).toBe(false);
     });
+  });
+});
+
+describe("zk-engine — relying-party binding", () => {
+  const bound = () =>
+    generateZkProof({
+      credentialId: "cred-rp",
+      claimValue: "850",
+      proofType: "range_above",
+      threshold: 700,
+      audience: "https://rp.example.evil",
+      verifierNonce: "nonce-12345678",
+    });
+
+  it("accepts the proof at the audience it was bound to", () => {
+    const p = bound();
+    expect(verifyZkProof(p.proofData, p.publicInputs).valid).toBe(true);
+    expect(
+      checkRelyingPartyBinding(p.publicInputs, {
+        audience: "https://rp.example.evil",
+        verifierNonce: "nonce-12345678",
+      }).ok,
+    ).toBe(true);
+  });
+
+  it("rejects a proof whose public audience is a prefix of the proven one", () => {
+    const p = bound();
+    const forged = { ...p.publicInputs, audience: "https://rp.example" };
+    expect(verifyZkProof(p.proofData, forged).valid).toBe(false);
+  });
+
+  it("rejects a proof whose public nonce is a prefix of the proven one", () => {
+    const p = bound();
+    const forged = { ...p.publicInputs, verifierNonce: "nonce-1234" };
+    expect(verifyZkProof(p.proofData, forged).valid).toBe(false);
+  });
+
+  it("relying party rejects a proof bound to another audience or nonce", () => {
+    const p = bound();
+    expect(checkRelyingPartyBinding(p.publicInputs, { audience: "https://rp.example" }).ok).toBe(false);
+    expect(checkRelyingPartyBinding(p.publicInputs, { verifierNonce: "other-nonce-999" }).ok).toBe(false);
+  });
+
+  it("relying party rejects an unbound proof when it expects an audience", () => {
+    const p = generateZkProof({
+      credentialId: "cred-rp",
+      claimValue: "850",
+      proofType: "range_above",
+      threshold: 700,
+    });
+    expect(checkRelyingPartyBinding(p.publicInputs, { audience: "https://rp.example" }).ok).toBe(false);
   });
 });

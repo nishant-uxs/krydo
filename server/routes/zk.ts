@@ -298,9 +298,15 @@ export function registerZkRoutes(app: Express) {
 
   app.post("/api/zk/verify", async (req, res) => {
     try {
-      const { verifyZkProof } = await import("../zk-engine");
-      const { proofId } = req.body;
+      const { verifyZkProof, checkRelyingPartyBinding } = await import("../zk-engine");
+      const { proofId, expectedAudience, expectedNonce } = req.body;
       if (!proofId) return res.status(400).json({ message: "proofId is required" });
+      if (
+        (expectedAudience !== undefined && typeof expectedAudience !== "string") ||
+        (expectedNonce !== undefined && typeof expectedNonce !== "string")
+      ) {
+        return res.status(400).json({ message: "expectedAudience and expectedNonce must be strings" });
+      }
 
       const proof = await storage.getZkProof(proofId);
       if (!proof) return res.status(404).json({ message: "ZK proof not found" });
@@ -328,9 +334,17 @@ export function registerZkRoutes(app: Express) {
 
       // Compose the final semantic verdict. Any live-status failure vetoes a
       // mathematically-valid proof.
+      const binding = checkRelyingPartyBinding(proof.publicInputs as any, {
+        audience: expectedAudience,
+        verifierNonce: expectedNonce,
+      });
+
       let valid = cryptoResult.valid;
       let reason = cryptoResult.reason;
-      if (valid && liveStatus.proofExpired) {
+      if (valid && !binding.ok) {
+        valid = false;
+        reason = binding.reason!;
+      } else if (valid && liveStatus.proofExpired) {
         valid = false;
         reason = "proof has expired";
       } else if (valid && liveStatus.credentialRevoked) {
@@ -361,6 +375,7 @@ export function registerZkRoutes(app: Express) {
         valid,
         reason,
         cryptographicallyValid: cryptoResult.valid,
+        relyingPartyBound: binding.ok,
         liveStatus,
         proof: {
           id: proof.id,
