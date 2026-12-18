@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "network": "base-sepolia",
+      "chainId": 84532,
+      "deployer": "0x4Debe0136310df354CE1E8846799409d37f704cB",
+      "KrydoAuthority": "0x0BE4fE934Ff4e9B24186C1cdd0cdFe0594209821",
+      "KrydoCredentials": "0xEdb9EB8966053B5dc7C6ec17C65673D919Ea77Cb",
+      "gas": {
+        "authorityDeploy": "659799",
+        "credentialsDeploy": "1028007"
+      },
+      "tx": {
+        "authority": "0xec10f358697c72d34cccf70272bea1b36db85be0f17df4bd65af7a2bd14ed0cf",
+        "credentials": "0xde3ac7a1fb1f6970f13e12fda2779bcaba07850be9b225f380a9fdf7b1c42921"
+      },
+      "maxFeePerGas": "11000000",
+      "at": "2026-12-17T22:04:18.357Z"
+    },
+    {
+      "network": "arb-sepolia",
+      "chainId": 421614,
+      "deployer": "0x4Debe0136310df354CE1E8846799409d37f704cB",
+      "rpc": "https://sepolia-rollup.arbitrum.io/rpc",
+      "KrydoAuthority": "0x0BE4fE934Ff4e9B24186C1cdd0cdFe0594209821",
+      "KrydoCredentials": "0xEdb9EB8966053B5dc7C6ec17C65673D919Ea77Cb",
+      "gas": {
+        "authorityDeploy": "659799",
+        "credentialsDeploy": "1028007"
+      },
+      "tx": {
+        "authority": "0x2da9fcd748867915d6cedd0f0320c051de7777dbbc0d4b395a79af6f32ce7023",
+        "credentials": "0x2b44705defcec71a017a14644ac54ff0083580f02c9208da70d2e940fe4ad841"
+      },
+      "maxFeePerGas": "40192000",
+      "at": "2026-12-17T22:33:40.649Z"
+    }
+  ]
+}
