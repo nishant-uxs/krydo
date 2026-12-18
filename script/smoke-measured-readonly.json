@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-17T22:39:57.383Z",
+  "multisig": {
+    "address": "0x7756cB7e99Ca0e3Bfab5238303Ad2865bD3c51Bf",
+    "codeBytes": 4746,
+    "threshold": "n/a",
+    "owners": "n/a"
+  },
+  "private": {
+    "address": "0x77Eb7162b651aEA951b6310EB98Fdc962AfCC037",
+    "codeBytes": 3149,
+    "authority": "0x7756cB7e99Ca0e3Bfab5238303Ad2865bD3c51Bf"
+  },
+  "note": "Lifecycle txs already mined (see deployment-multisig.json). Prod cut-over still needs owner rotation."
+}
