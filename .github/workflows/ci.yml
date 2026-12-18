@@ -58,3 +58,32 @@ jobs:
           name: coverage-report
           path: coverage/
           retention-days: 30
+
+  vc-interop:
+    name: VC interop checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund
+      - name: Run Krydo VC interop checks
+        env:
+          JWT_SECRET: ci-test-secret-that-is-at-least-32-chars-long
+          SESSION_SECRET: ci-test-session-secret-at-least-32-chars-long
+          NODE_ENV: test
+        run: npm run vc:interop
+      - name: Upload interop artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vc-interop-results
+          path: |
+            script/vc-interop-results.json
+            script/vc-interop-presentation.json
+          retention-days: 30
