@@ -13,12 +13,24 @@ const authoritySource = fs.readFileSync(
   path.join(contractsDir, "KrydoAuthority.sol"),
   "utf8"
 );
+const authorityMultisigSource = fs.readFileSync(
+  path.join(contractsDir, "KrydoAuthorityMultisig.sol"),
+  "utf8"
+);
 const credentialsSource = fs.readFileSync(
   path.join(contractsDir, "KrydoCredentials.sol"),
   "utf8"
 );
+const credentialsPrivateSource = fs.readFileSync(
+  path.join(contractsDir, "KrydoCredentialsPrivate.sol"),
+  "utf8"
+);
 const auditSource = fs.readFileSync(
   path.join(contractsDir, "KrydoAudit.sol"),
+  "utf8"
+);
+const merkleSource = fs.readFileSync(
+  path.join(contractsDir, "KrydoMerkleBatch.sol"),
   "utf8"
 );
 
@@ -26,8 +38,11 @@ const input = {
   language: "Solidity",
   sources: {
     "KrydoAuthority.sol": { content: authoritySource },
+    "KrydoAuthorityMultisig.sol": { content: authorityMultisigSource },
     "KrydoCredentials.sol": { content: credentialsSource },
+    "KrydoCredentialsPrivate.sol": { content: credentialsPrivateSource },
     "KrydoAudit.sol": { content: auditSource },
+    "KrydoMerkleBatch.sol": { content: merkleSource },
   },
   settings: {
     outputSelection: {
