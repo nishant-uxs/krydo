@@ -1,0 +1,17 @@
+{
+  "network": "sepolia",
+  "address": "0xa5b2a052BD260b414b982571137082e1b4C11585",
+  "authority": "0x0BE4fE934Ff4e9B24186C1cdd0cdFe0594209821",
+  "gas": {
+    "deploy": "2077000",
+    "anchorRoot": "458765"
+  },
+  "batchSize": 8,
+  "gasPerCredentialProjection": 57345.625,
+  "root": "0xf54fc7460f838fa66441cf0dbea605ef51376914684cd7d8b4bcd3fbbb5a27cc",
+  "tx": {
+    "deploy": "0xc1d1ab8108ddb46a07cac392f661d4ef33e95ae496062dd223a0145c8f64a4f9",
+    "anchor": "0xe9e6e65a112b39343d6d3d335134c146d9be9c0a8fb5d8a3caf3cfb4d2f417b1"
+  },
+  "at": "2026-12-17T21:30:27.161Z"
+}
