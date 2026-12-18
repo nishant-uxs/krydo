@@ -8,6 +8,8 @@ export default defineConfig({
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
       "@shared": path.resolve(import.meta.dirname, "shared"),
+      // Client-side prove entry (isomorphic zk-engine re-export)
+      "@krydo/zk-client": path.resolve(import.meta.dirname, "shared", "zk-client.ts"),
     },
   },
   root: path.resolve(import.meta.dirname, "client"),
