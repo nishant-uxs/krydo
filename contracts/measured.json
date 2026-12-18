@@ -1,0 +1,18 @@
+{
+  "network": "sepolia",
+  "note": "Journal measurement deployments. Production app still uses deployment.json unless KRYDO_USE_MEASURED_CONTRACTS=1.",
+  "contracts": {
+    "KrydoAuthorityMultisig": "0x7756cB7e99Ca0e3Bfab5238303Ad2865bD3c51Bf",
+    "KrydoCredentialsPrivate": "0x77Eb7162b651aEA951b6310EB98Fdc962AfCC037",
+    "KrydoMerkleBatch": "0xa5b2a052BD260b414b982571137082e1b4C11585"
+  },
+  "gas": {
+    "multisigDeploy": "7888563",
+    "privateDeploy": "5189949",
+    "proposeAddIssuer": "246581",
+    "confirmAddIssuer": "814459",
+    "privateIssue": "1462562",
+    "merkleDeploy": "2077000",
+    "merkleAnchorRoot": "458765"
+  }
+}

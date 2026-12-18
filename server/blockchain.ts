@@ -9,6 +9,15 @@ import {
   AUDIT_ABI,
   type DeploymentInfo,
 } from "@shared/contracts";
+import {
+  useMeasuredContracts,
+  MULTISIG_ADDRESS,
+  PRIVATE_CREDENTIALS_ADDRESS,
+  MERKLE_BATCH_ADDRESS,
+  MULTISIG_ABI,
+  PRIVATE_CREDENTIALS_ABI,
+  MERKLE_BATCH_ABI,
+} from "@shared/contracts-extras";
 
 /**
  * Thin wrapper around the Sepolia RPC. Every on-chain operation returns both
@@ -89,6 +98,12 @@ export async function initBlockchain() {
   console.log(`Authority contract: ${AUTHORITY_ADDRESS}`);
   console.log(`Credentials contract: ${CREDENTIALS_ADDRESS}`);
   console.log(`Audit contract: ${AUDIT_ADDRESS || "(not deployed — using legacy self-tx anchors)"}`);
+  if (useMeasuredContracts()) {
+    console.log(
+      `Measured contracts opt-in: multisig=${MULTISIG_ADDRESS} private=${PRIVATE_CREDENTIALS_ADDRESS} merkle=${MERKLE_BATCH_ADDRESS}`,
+    );
+    console.log("Production issuance still uses legacy ABIs above until cut-over (report/CUTOVER-MEASURED.md).");
+  }
   return true;
 }
 
@@ -314,4 +329,28 @@ export async function isIssuerOnChain(address: string): Promise<boolean> {
 
 export function isBlockchainReady(): boolean {
   return !!authorityContract && !!credentialsContract;
+}
+
+/**
+ * Opt-in measured contracts (journal Sepolia deploys). Production routes stay
+ * on deployment.json unless KRYDO_USE_MEASURED_CONTRACTS=1 *and* callers use
+ * these helpers. See report/CUTOVER-MEASURED.md.
+ */
+export function getMeasuredContracts() {
+  if (!useMeasuredContracts()) return null;
+  if (!wallet) return null;
+  return {
+    multisig: new ethers.Contract(MULTISIG_ADDRESS, MULTISIG_ABI, wallet),
+    privateCredentials: new ethers.Contract(
+      PRIVATE_CREDENTIALS_ADDRESS,
+      PRIVATE_CREDENTIALS_ABI,
+      wallet,
+    ),
+    merkleBatch: new ethers.Contract(MERKLE_BATCH_ADDRESS, MERKLE_BATCH_ABI, wallet),
+    addresses: {
+      multisig: MULTISIG_ADDRESS,
+      privateCredentials: PRIVATE_CREDENTIALS_ADDRESS,
+      merkleBatch: MERKLE_BATCH_ADDRESS,
+    },
+  };
 }
