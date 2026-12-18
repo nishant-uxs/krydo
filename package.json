@@ -14,6 +14,24 @@
     "deploy:contracts": "tsx script/deploy.ts",
     "deploy:audit": "tsx script/deploy-audit.ts",
     "compile:contracts": "tsx script/compile.ts",
+    "bench:proofs": "tsx script/bench-proof-dispersion.ts",
+    "bench:load": "tsx script/bench-load-concurrent.ts",
+    "bench:e2e-split": "tsx script/bench-e2e-split.ts",
+    "estimate:multisig": "node script/estimate-multisig-gas.mjs",
+    "deploy:multisig": "tsx script/deploy-multisig-private.ts",
+    "bench:baselines": "tsx script/bench-baselines-c1.ts",
+    "estimate:l2": "tsx script/deploy-l2-estimate.ts",
+    "deploy:l2": "tsx script/deploy-l2.ts",
+    "deploy:merkle": "tsx script/deploy-merkle-batch.ts",
+    "bench:bbs": "tsx script/bench-bbs.ts",
+    "bench:groth16": "tsx script/bench-groth16.ts",
+    "bench:ipfs": "tsx script/bench-storage-ipfs.ts",
+    "bench:firestore": "tsx script/bench-firestore-load.ts",
+    "bench:e2e-rpc": "tsx script/bench-e2e-rpc.ts",
+    "vc:interop": "tsx script/vc-interop-check.ts",
+    "bench:multiwallet": "tsx script/bench-multiwallet-e2e.ts",
+    "bridge:base": "tsx script/bridge-sepolia-to-base.ts",
+    "bridge:arb": "tsx script/bridge-sepolia-to-arb.ts",
     "clean:pending-requests": "tsx script/clean-pending-requests.ts",
     "deploy:indexes": "tsx script/deploy-indexes.ts",
     "check:indexes": "tsx script/check-indexes.ts"
@@ -94,6 +112,7 @@
     "zod-validation-error": "^3.4.0"
   },
   "devDependencies": {
+    "@mattrglobal/bbs-signatures": "^2.0.0",
     "@tailwindcss/typography": "^0.5.15",
     "@tailwindcss/vite": "^4.1.18",
     "@types/cors": "^2.8.19",
@@ -107,9 +126,14 @@
     "@vitejs/plugin-react": "^4.7.0",
     "@vitest/coverage-v8": "^4.1.4",
     "autoprefixer": "^10.4.20",
+    "bigint-crypto-utils": "^3.3.0",
+    "bulletproof-js": "^1.0.7",
+    "circomlib": "^2.0.5",
     "cross-env": "^7.0.3",
+    "elliptic": "^6.6.1",
     "esbuild": "^0.25.0",
     "postcss": "^8.4.47",
+    "snarkjs": "^0.8.1",
     "supertest": "^7.2.2",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.20.5",
@@ -118,9 +142,9 @@
     "vitest": "^4.1.4"
   },
   "optionalDependencies": {
-    "bufferutil": "^4.0.8",
-    "@rollup/rollup-linux-x64-gnu": "^4.53.5",
     "@rollup/rollup-darwin-arm64": "^4.53.5",
-    "@rollup/rollup-darwin-x64": "^4.53.5"
+    "@rollup/rollup-darwin-x64": "^4.53.5",
+    "@rollup/rollup-linux-x64-gnu": "^4.53.5",
+    "bufferutil": "^4.0.8"
   }
 }
